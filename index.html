@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Star Rating 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e94560;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(233, 69, 96, 0.2);
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .image-container {
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border-radius: 50%;
+            margin: 0 auto;
+            transition: all 2s ease;
+            position: relative;
+        }
+        
+        .image-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.7);
+            filter: hue-rotate(180deg) saturate(1.5);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+        
+        .image-container.glow {
+            animation: colorGlow 2s ease infinite;
+        }
+        
+        @keyframes colorGlow {
+            0% { box-shadow: 0 0 10px rgba(233, 69, 96, 0.7); }
+            25% { box-shadow: 0 0 15px rgba(69, 233, 96, 0.7); }
+            50% { box-shadow: 0 0 20px rgba(69, 96, 233, 0.7); }
+            75% { box-shadow: 0 0 15px rgba(233, 96, 69, 0.7); }
+            100% { box-shadow: 0 0 10px rgba(233, 69, 96, 0.7); }
+        }
+        
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .star {
+            font-size: 24px;
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .star:hover {
+            transform: scale(1.2);
+        }
+        
+        .star.active {
+            color: #ffd700;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+        
+        .speak-text {
+            cursor: pointer;
+            color: #4fc3f7;
+            text-decoration: underline;
+            transition: all 0.3s ease;
+        }
+        
+        .speak-text:hover {
+            color: #29b6f6;
+            text-shadow: 0 0 5px rgba(41, 182, 246, 0.5);
+        }
+        
+        .voice-selector {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .voice-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .voice-btn.active {
+            background: rgba(233, 69, 96, 0.5);
+            border-color: #e94560;
+        }
+        
+        .controls {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .control-btn {
+            background: #e94560;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: #d63851;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>5 Star Rating 2026</h1>
+        
+        <div class="voice-selector">
+            <button class="voice-btn active" id="femaleVoice">Boses ng Babae</button>
+            <button class="voice-btn" id="maleVoice">Boses ng Lalaki</button>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="toggleGlow">I-toggle ang Glow Effect</button>
+            <button class="control-btn" id="resetRatings">I-reset ang Mga Rating</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pangalan</th>
+                        <th>Larawan</th>
+                        <th>Deskripsyon</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="speak-text" data-text="Angeline">Angeline</span></td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/angeline2026/200/200.jpg" alt="Angeline">
+                            </div>
+                        </td>
+                        <td><span class="speak-text" data-text="Ang unang ex na nagdulot ng 9 taong heartbreak.">Ang unang ex na nagdulot ng 9 taong heartbreak.</span></td>
+                        <td>
+                            <div class="star-rating" data-rating="0">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="speak-text" data-text="Zaira">Zaira</span></td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/zaira2026/200/200.jpg" alt="Zaira">
+                            </div>
+                        </td>
+                        <td><span class="speak-text" data-text="Ang huling pag-ibig, isang kaibigan at isang mahal.">Ang huling pag-ibig, isang kaibigan at isang mahal.</span></td>
+                        <td>
+                            <div class="star-rating" data-rating="0">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="speak-text" data-text="Pearl Axis">Pearl Axis</span></td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/pearl2026/200/200.jpg" alt="Pearl Axis">
+                            </div>
+                        </td>
+                        <td><span class="speak-text" data-text="Isa sa mga crush na tinatawag na P-axis.">Isa sa mga crush na tinatawag na P-axis.</span></td>
+                        <td>
+                            <div class="star-rating" data-rating="0">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="speak-text" data-text="Reinalyn">Reinalyn</span></td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/reinalyn2026/200/200.jpg" alt="Reinalyn">
+                            </div>
+                        </td>
+                        <td><span class="speak-text" data-text="Kilala bilang R-axis, isa sa mga ligaya ng puso.">Kilala bilang R-axis, isa sa mga ligaya ng puso.</span></td>
+                        <td>
+                            <div class="star-rating" data-rating="0">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span class="speak-text" data-text="Veronica">Veronica</span></td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/veronica2026/200/200.jpg" alt="Veronica">
+                            </div>
+                        </td>
+                        <td><span class="speak-text" data-text="Tinawag na V-axis, na dating "vagina axis".">Tinawag na V-axis, na dating "vagina axis".</span></td>
+                        <td>
+                            <div class="star-rating" data-rating="0">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Star rating functionality
+            const starRatings = document.querySelectorAll('.star-rating');
+            
+            starRatings.forEach(rating => {
+                const stars = rating.querySelectorAll('.star');
+                let currentRating = 0;
+                
+                stars.forEach((star, index) => {
+                    star.addEventListener('click', () => {
+                        currentRating = index + 1;
+                        rating.setAttribute('data-rating', currentRating);
+                        updateStars(stars, currentRating);
+                    });
+                    
+                    star.addEventListener('mouseenter', () => {
+                        updateStars(stars, index + 1);
+                    });
+                });
+                
+                rating.addEventListener('mouseleave', () => {
+                    updateStars(stars, currentRating);
+                });
+            });
+            
+            function updateStars(stars, rating) {
+                stars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.add('active');
+                    } else {
+                        star.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Text-to-speech functionality
+            const speakTexts = document.querySelectorAll('.speak-text');
+            let femaleVoiceURI = '';
+            let maleVoiceURI = '';
+            let selectedVoice = 'female';
+            
+            // Load voices
+            function loadVoices() {
+                const voices = speechSynthesis.getVoices();
+                
+                // Find female and male voices
+                voices.forEach(voice => {
+                    if (voice.name.includes('female') || voice.name.includes('Female') || voice.name.includes('Zira')) {
+                        femaleVoiceURI = voice.name;
+                    }
+                    if (voice.name.includes('male') || voice.name.includes('Male') || voice.name.includes('David')) {
+                        maleVoiceURI = voice.name;
+                    }
+                });
+                
+                // If no specific gender voices found, use defaults
+                if (!femaleVoiceURI && voices.length > 0) {
+                    femaleVoiceURI = voices[0].name;
+                }
+                if (!maleVoiceURI && voices.length > 1) {
+                    maleVoiceURI = voices[1].name;
+                } else if (!maleVoiceURI && voices.length > 0) {
+                    maleVoiceURI = voices[0].name;
+                }
+            }
+            
+            // Load voices immediately and when they change
+            loadVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            // Voice selection
+            document.getElementById('femaleVoice').addEventListener('click', function() {
+                selectedVoice = 'female';
+                document.getElementById('femaleVoice').classList.add('active');
+                document.getElementById('maleVoice').classList.remove('active');
+            });
+            
+            document.getElementById('maleVoice').addEventListener('click', function() {
+                selectedVoice = 'male';
+                document.getElementById('maleVoice').classList.add('active');
+                document.getElementById('femaleVoice').classList.remove('active');
+            });
+            
+            // Speak text when clicked
+            speakTexts.forEach(element => {
+                element.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    speak(text);
+                });
+            });
+            
+            function speak(text) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                
+                // Set voice based on selection
+                const voices = speechSynthesis.getVoices();
+                if (selectedVoice === 'female' && femaleVoiceURI) {
+                    const femaleVoice = voices.find(voice => voice.name === femaleVoiceURI);
+                    if (femaleVoice) utterance.voice = femaleVoice;
+                } else if (selectedVoice === 'male' && maleVoiceURI) {
+                    const maleVoice = voices.find(voice => voice.name === maleVoiceURI);
+                    if (maleVoice) utterance.voice = maleVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+            }
+            
+            // Toggle glow effect
+            let glowEnabled = false;
+            document.getElementById('toggleGlow').addEventListener('click', function() {
+                glowEnabled = !glowEnabled;
+                const imageContainers = document.querySelectorAll('.image-container');
+                
+                imageContainers.forEach(container => {
+                    if (glowEnabled) {
+                        container.classList.add('glow');
+                    } else {
+                        container.classList.remove('glow');
+                    }
+                });
+            });
+            
+            // Reset ratings
+            document.getElementById('resetRatings').addEventListener('click', function() {
+                starRatings.forEach(rating => {
+                    rating.setAttribute('data-rating', '0');
+                    const stars = rating.querySelectorAll('.star');
+                    updateStars(stars, 0);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
